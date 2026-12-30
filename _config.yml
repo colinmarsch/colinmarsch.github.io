@@ -27,7 +27,7 @@ plugins:          [jekyll-paginate, jekyll-sitemap]
 excerpt_separator: "\n\n"
 
 # The résumé is deliberately disallowed in robots.txt.
-# Neither it nor the utility privacy policy is a search landing page.
+# Keep the privacy policy and résumé source documentation out of the sitemap.
 defaults:
   - scope:
       path: ""
@@ -40,5 +40,9 @@ defaults:
       sitemap: false
   - scope:
       path: privacy.html
+    values:
+      sitemap: false
+  - scope:
+      path: "resume latex files"
     values:
       sitemap: false
