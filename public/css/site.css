@@ -240,10 +240,21 @@ main {
 }
 
 .post-summary time,
-.related-posts time {
+.related-posts time,
+.reading-time {
   color: var(--muted);
   font-size: 0.9rem;
   white-space: nowrap;
+}
+
+.post-summary-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.reading-time {
+  text-transform: none;
 }
 
 .post-summary h2,
@@ -490,6 +501,13 @@ td {
     grid-template-columns: 1fr;
     gap: 0.45rem;
     padding: 1.6rem 0;
+  }
+
+  .post-summary-meta {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
   }
 
   .post-summary h2 {

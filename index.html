@@ -8,9 +8,12 @@ title: Home
 
   {% for post in paginator.posts %}
   <article class="post-summary">
-    <time datetime="{{ post.date | date_to_xmlschema }}"
-      >{{ post.date | date: '%b %-d, %Y' }}</time
-    >
+    <div class="post-summary-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}"
+        >{{ post.date | date: '%b %-d, %Y' }}</time
+      >
+      {% include reading-time.html body=post.content %}
+    </div>
     <div>
       <h2><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h2>
       <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 42 }}</p>

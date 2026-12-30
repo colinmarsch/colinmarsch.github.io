@@ -1,0 +1,2 @@
+{%- assign reading_minutes = include.body | markdownify | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+<span class="reading-time">{{ reading_minutes }} min read</span>

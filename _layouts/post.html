@@ -10,6 +10,8 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}"
         >{{ page.date | date: '%B %-d, %Y' }}</time
       >
+      <span aria-hidden="true">·</span>
+      {% include reading-time.html body=content %}
       {% if page.tags.size > 0 %}
       <span aria-hidden="true">·</span>
       <span>{{ page.tags | join: ' · ' | replace: '-', ' ' }}</span>
@@ -29,9 +31,12 @@ layout: default
   contains tag %} {% assign sameTagCount = sameTagCount | plus: 1 %} {% endif %}
   {% endif %} {% endfor %} {% if sameTagCount >= minCommonTags %}
   <article>
-    <time datetime="{{ post.date | date_to_xmlschema }}"
-      >{{ post.date | date: '%b %Y' }}</time
-    >
+    <div class="post-summary-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}"
+        >{{ post.date | date: '%b %Y' }}</time
+      >
+      {% include reading-time.html body=post.content %}
+    </div>
     <h3><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h3>
   </article>
   {% assign maxRelatedCounter = maxRelatedCounter | plus: 1 %} {% if
