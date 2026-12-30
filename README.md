@@ -39,6 +39,8 @@ matter. Existing post permalinks remain unchanged.
 
 Post tags link to automatically collected articles on `/topics/`. Posts with
 three or more section headings (`##`, `###`, or `####`) get an automatic,
-linked table of contents in the article. Fenced code blocks receive a copy
+linked table of contents in a sticky sidebar on wide screens (inline on
+narrow screens). The current section is highlighted and earlier sections
+fade as the reader scrolls. Fenced code blocks receive a copy
 button. The enhancements activate in the browser; articles remain readable
 without JavaScript. No extra front matter or authoring steps are needed.

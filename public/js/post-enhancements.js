@@ -13,6 +13,7 @@
   if (toc && headings.length >= 3) {
     const list = toc.querySelector(".toc-list");
     const ancestors = [];
+    const links = [];
     headings.forEach((heading) => {
       if (!heading.id) {
         const base = heading.textContent.toLowerCase().trim()
@@ -39,11 +40,67 @@
       const link = document.createElement("a");
       link.href = "#" + encodeURIComponent(heading.id);
       link.textContent = heading.textContent.trim();
+      links.push(link);
       item.append(link);
       destination.append(item);
       ancestors.push({ level, item, children: null });
     });
     toc.hidden = false;
+    toc.closest(".post").classList.add("has-toc");
+
+    // The last heading above the reading line is the current section.
+    // Recalculate on scroll rather than relying on intersection order, which
+    // can skip short sections during fast scrolling or anchor navigation.
+    let activeIndex = -2;
+    let scheduled = false;
+    const updateCurrentSection = () => {
+      scheduled = false;
+      const readingLine = parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
+      let current = -1;
+      headings.forEach((heading, index) => {
+        if (heading.getBoundingClientRect().top <= readingLine) current = index;
+      });
+      // The final heading may not be able to reach the reading line.
+      if (window.scrollY > 0 &&
+          document.documentElement.scrollHeight - window.innerHeight - window.scrollY <= 2) {
+        current = headings.length - 1;
+      }
+      if (current === activeIndex) return;
+      links.forEach((link, index) => {
+        link.classList.toggle("is-past", index < current);
+        if (index === current) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      activeIndex = current;
+      // Keep the current entry visible within long desktop sidebars without
+      // scrolling the article or interrupting someone browsing the links.
+      if (current >= 0 && getComputedStyle(toc).position === "sticky" &&
+          !toc.matches(":hover, :focus-within")) {
+        const bounds = toc.getBoundingClientRect();
+        const entry = links[current].getBoundingClientRect();
+        if (entry.bottom > bounds.bottom - 8) {
+          toc.scrollTop += entry.bottom - bounds.bottom + 8;
+        } else if (entry.top < bounds.top + 8) {
+          toc.scrollTop += entry.top - bounds.top - 8;
+        }
+      }
+    };
+    const scheduleUpdate = () => {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(updateCurrentSection);
+      }
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("pageshow", scheduleUpdate);
+    content.addEventListener("load", scheduleUpdate, true);
+    if (document.fonts) document.fonts.ready.then(scheduleUpdate);
+    scheduleUpdate();
   }
 
   async function copyCode(text) {
