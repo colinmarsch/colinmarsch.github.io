@@ -213,8 +213,32 @@ main {
   min-height: 60vh;
 }
 
+.home-intro {
+  padding-top: 3rem;
+  max-width: var(--content-width);
+}
+
+.home-intro h1 {
+  margin: 0 0 0.85rem;
+  font-size: 2.35rem;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.home-intro p {
+  margin: 0 0 0.65rem;
+}
+
+.home-intro p:last-child {
+  margin-bottom: 0;
+}
+
 .posts {
   padding-top: 3rem;
+}
+
+.home-intro + .posts {
+  padding-top: 2.5rem;
 }
 
 .posts > .section-title {
@@ -257,20 +281,20 @@ main {
   text-transform: none;
 }
 
-.post-summary h2,
+.post-summary-title,
 .related-posts h3 {
   margin: -0.2rem 0 0.5rem;
   font-size: 1.3rem;
   line-height: 1.35;
 }
 
-.post-summary h2 a,
+.post-summary-title a,
 .related-posts h3 a {
   color: var(--foreground);
   text-decoration: none;
 }
 
-.post-summary h2 a:hover,
+.post-summary-title a:hover,
 .related-posts h3 a:hover {
   color: var(--accent);
 }
@@ -493,8 +517,20 @@ td {
     gap: 0.5rem;
   }
 
+  .home-intro {
+    padding-top: 2rem;
+  }
+
+  .home-intro h1 {
+    font-size: 2rem;
+  }
+
   .posts {
     padding-top: 2.352941rem;
+  }
+
+  .home-intro + .posts {
+    padding-top: 2rem;
   }
 
   .post-summary {
@@ -510,7 +546,7 @@ td {
     gap: 0.3rem 0.8rem;
   }
 
-  .post-summary h2 {
+  .post-summary-title {
     margin-top: 0;
   }
 

@@ -3,8 +3,21 @@ layout: default
 title: Home
 ---
 
+{% if paginator.page == 1 %}
+<section class="home-intro" aria-labelledby="intro-title">
+  <h1 id="intro-title">Hi, I’m Colin.</h1>
+  <p>I’m a senior software engineer at <a href="https://cash.app/">Cash App</a> based in Seattle. I primarily work on Android, with a particular interest in mobile accessibility and open-source software.</p>
+  <p>This is where I share what I’m learning along the way.</p>
+</section>
+{% assign writing_heading = "h2" %}
+{% assign post_heading = "h3" %}
+{% else %}
+{% assign writing_heading = "h1" %}
+{% assign post_heading = "h2" %}
+{% endif %}
+
 <section class="posts" aria-labelledby="writing-title">
-  <h1 class="section-title" id="writing-title">Latest writing</h1>
+  <{{ writing_heading }} class="section-title" id="writing-title">Latest writing</{{ writing_heading }}>
 
   {% for post in paginator.posts %}
   <article class="post-summary">
@@ -15,7 +28,7 @@ title: Home
       {% include reading-time.html body=post.content %}
     </div>
     <div>
-      <h2><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h2>
+      <{{ post_heading }} class="post-summary-title"><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></{{ post_heading }}>
       <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 42 }}</p>
       {% if post.tags.size > 0 %}
       <ul class="tag-list" aria-label="Topics">
