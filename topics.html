@@ -1,0 +1,32 @@
+---
+layout: page
+title: Topics
+description: Browse Colin Marsch's writing by topic, from Android and mobile accessibility to software engineering and career growth.
+permalink: /topics/
+---
+
+{% assign sorted_topics = site.tags | sort %}
+<nav aria-label="Jump to topic" class="topic-index">
+  <ul class="tag-list">
+    {% for topic in sorted_topics %}
+    {% assign topic_name = topic[0] %}
+    <li>{% include topic-link.html tag=topic_name %} <span class="topic-count">({{ topic[1].size }})</span></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+{% for topic in sorted_topics %}
+{% assign topic_name = topic[0] %}
+<!-- Encode IDs and URL-encode the fragment again so unusual tag names remain unique. -->
+<section class="topic-section" aria-labelledby="topic-{{ topic_name | url_encode }}">
+  <h2 id="topic-{{ topic_name | url_encode }}">{{ topic_name | replace: '-', ' ' | escape }}</h2>
+  <ul class="topic-posts">
+    {% for post in topic[1] %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

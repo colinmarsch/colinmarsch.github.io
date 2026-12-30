@@ -17,7 +17,10 @@ title: Home
 {% endif %}
 
 <section class="posts" aria-labelledby="writing-title">
-  <{{ writing_heading }} class="section-title" id="writing-title">Latest writing</{{ writing_heading }}>
+  <div class="writing-heading">
+    <{{ writing_heading }} class="section-title" id="writing-title">Latest writing</{{ writing_heading }}>
+    <a href="{{ '/topics/' | relative_url }}" class="browse-topics">Browse topics</a>
+  </div>
 
   {% for post in paginator.posts %}
   <article class="post-summary">
@@ -33,7 +36,7 @@ title: Home
       {% if post.tags.size > 0 %}
       <ul class="tag-list" aria-label="Topics">
         {% for tag in post.tags %}
-        <li>{{ tag | replace: '-', ' ' }}</li>
+        <li>{% include topic-link.html tag=tag %}</li>
         {% endfor %}
       </ul>
       {% endif %}

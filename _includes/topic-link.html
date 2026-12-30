@@ -1,0 +1,2 @@
+{%- assign topic_anchor = include.tag | url_encode -%}
+<a href="{{ '/topics/' | relative_url }}#topic-{{ topic_anchor | url_encode }}">{{ include.tag | replace: '-', ' ' | escape }}</a>

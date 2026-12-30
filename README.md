@@ -34,3 +34,11 @@ image_alt: "A useful description of the preview image."
 Use a public PNG or JPEG (ideally 1200 × 627 pixels) for custom preview images.
 To exclude a page from search and the sitemap, set `sitemap: false` in its front
 matter. Existing post permalinks remain unchanged.
+
+## Article navigation
+
+Post tags link to automatically collected articles on `/topics/`. Posts with
+three or more section headings (`##`, `###`, or `####`) get an automatic,
+linked table of contents in the article. Fenced code blocks receive a copy
+button. The enhancements activate in the browser; articles remain readable
+without JavaScript. No extra front matter or authoring steps are needed.

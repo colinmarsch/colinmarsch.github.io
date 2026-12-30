@@ -13,12 +13,20 @@ layout: default
       <span aria-hidden="true">·</span>
       {% include reading-time.html body=content %}
       {% if page.tags.size > 0 %}
-      <span aria-hidden="true">·</span>
-      <span>{{ page.tags | join: ' · ' | replace: '-', ' ' }}</span>
+      <span class="post-tag-separator" aria-hidden="true">·</span>
+      <ul class="tag-list post-topics" aria-label="Topics">
+        {% for tag in page.tags %}
+        <li>{% include topic-link.html tag=tag %}</li>
+        {% endfor %}
+      </ul>
       {% endif %}
     </div>
   </header>
 
+  <nav class="post-toc" aria-labelledby="toc-title" hidden>
+    <h2 id="toc-title">On this page</h2>
+    <ol class="toc-list"></ol>
+  </nav>
   <div class="post-content">{{ content }}</div>
 </article>
 
@@ -43,3 +51,5 @@ layout: default
   maxRelatedCounter >= maxRelated %} {% break %} {% endif %} {% endif %} {%
   endfor %}
 </aside>
+
+<script src="{{ '/public/js/post-enhancements.js' | relative_url }}" defer></script>
