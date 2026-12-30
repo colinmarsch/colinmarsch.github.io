@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /resume.pdf
+
+Sitemap: https://colinmarsch.ca/sitemap.xml

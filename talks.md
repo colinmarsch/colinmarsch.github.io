@@ -2,6 +2,7 @@
 layout: page
 title: Talks
 page_class: talks-page
+description: "Conference talks and presentations by Colin Marsch on Android development, accessibility and performance."
 ---
 
 ## 2024

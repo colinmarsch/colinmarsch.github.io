@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Thoughts on Finding an Early Career Niche
+description: "Why specializing early in Android development helped me find direction in my software engineering career, and the benefits of discovering a niche."
 tags: android internship new-grad career
 ---
 Of the six internships that I completed during my undergrad, five were focused on Android 

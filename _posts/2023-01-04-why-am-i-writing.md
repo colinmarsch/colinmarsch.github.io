@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Why I'm Writing This Blog
+description: "Why I started writing a software engineering blog, from improving my writing skills to sharing what I learn and encouraging others to write."
 tags: blog writing remote
 ---
 

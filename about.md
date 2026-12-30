@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About Me
+description: "About Colin Marsch, an Android engineer at Cash App who writes about accessibility, software craft and career growth."
 ---
 
 I’m a mobile engineer (mostly Android) working at [Cash App](https://cash.app/).

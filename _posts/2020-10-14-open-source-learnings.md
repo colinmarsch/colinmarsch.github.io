@@ -1,6 +1,7 @@
 ---
 layout: post
 title: What I Learned From an Open Source Internship
+description: "Lessons from an Android Open Source Project internship at Google, including the benefits of open-source development for engineers, software and communities."
 tags: aosp android oss internship
 ---
 

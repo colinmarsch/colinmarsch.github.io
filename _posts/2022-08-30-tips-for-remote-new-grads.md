@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 7 Tips for (Remote) New Grad Software Engineers
+description: "Seven practical tips for new software engineers working remotely, based on my experience starting a career at Cash App."
 tags: remote new-grad career internship
 ---
 

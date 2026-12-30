@@ -1,6 +1,7 @@
 ---
 layout: post
 title: WCAG2Mobile - A Step Forward, But Not Yet a Leap
+description: "My perspective on the W3C WCAG2Mobile draft: what it offers mobile developers, what remains missing, and where I hope the guidance goes next."
 tags: android ios accessibility mobile
 ---
 On May 6, 2025, the [Mobile Accessibility Task Force (MATF)](https://www.w3.org/WAI/about/groups/task-forces/matf/) of the [W3C organization](https://www.w3.org/) released a “group draft note” titled [*Guidance on Applying WCAG 2.2 to Mobile Applications (WCAG2Mobile)*](https://www.w3.org/TR/wcag2mobile-22/). While I was initially very excited with its publishing, after reading through the WCAG2Mobile document more deeply, I was left with the feeling that the current draft is still in too early of a state for anyone working on mobile apps to benefit from. In this blog post I will outline the current state (as of the May 6, 2025 group draft note) of the WCAG2Mobile document and my hopes for its future state. I encourage anyone reading this blog post to check out the original WCAG2Mobile source material I have linked earlier in this paragraph.

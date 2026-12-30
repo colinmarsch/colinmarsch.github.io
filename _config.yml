@@ -9,8 +9,10 @@ permalink:        pretty
 title:            Colin Marsch 
 tagline:          'Android Engineer'
 description:      'Android engineer writing about accessibility, software craft, and career growth.'
-url:              https://colinmarsch.ca/
-baseurl:          https://colinmarsch.ca/
+social_image:     /images/social-card.png
+social_image_alt: "Colin Marsch — Android engineering, accessibility and software craft"
+url:              https://colinmarsch.ca
+baseurl:          ""
 
 author:
   name:           'Colin Marsch'
@@ -18,8 +20,25 @@ author:
 
 paginate:         5
 
-plugins:          [jekyll-paginate]
+plugins:          [jekyll-paginate, jekyll-sitemap]
 
 # Keep post authoring lightweight: the first paragraph becomes the homepage
 # summary unless a post provides an explicit `excerpt` in its front matter.
 excerpt_separator: "\n\n"
+
+# The résumé is deliberately disallowed in robots.txt.
+# Neither it nor the utility privacy policy is a search landing page.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: resume.pdf
+    values:
+      sitemap: false
+  - scope:
+      path: privacy.html
+    values:
+      sitemap: false

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Becoming a Better Mentee
+description: "How to take ownership of mentorship, set clear goals and make the most of conversations with experienced engineers."
 tags: career new-grad internship
 ---
 

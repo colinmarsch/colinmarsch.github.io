@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Fixing Android Font Scaling Bugs for Better Accessibility
+description: "Learn how to prevent text clipping and overlapping when supporting Android font scaling, and how to test accessibility at larger text sizes."
 tags: android accessibility font-scale
 ---
 

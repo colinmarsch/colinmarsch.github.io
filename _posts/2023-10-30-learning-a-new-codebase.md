@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Learning a New Codebase
+description: "A practical approach to learning an unfamiliar software codebase, based on my Droidcon talk and experience working across Android engineering teams."
 tags: new-grad career internship
 ---
 
